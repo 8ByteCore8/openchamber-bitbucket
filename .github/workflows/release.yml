@@ -29,8 +29,8 @@ jobs:
       - run: bun run build
       - name: Committed bundles match the sources
         run: |
-          git diff --exit-code -- panel/main.js status/main.js \
-            || { echo "::error::Run 'bun run build' and commit panel/main.js and status/main.js before tagging."; exit 1; }
+          git diff --exit-code -- panel/main.js status/main.js service/main.js plugin/index.js \
+            || { echo "::error::Run 'bun run build' and commit panel/main.js, status/main.js, service/main.js and plugin/index.js before tagging."; exit 1; }
       - run: bun run check
 
       - name: Package the extension
@@ -38,7 +38,7 @@ jobs:
           name="openchamber-bitbucket-$GITHUB_REF_NAME"
           mkdir -p "dist/$name"
           cp --parents package.json README.md LICENSE icon.svg \
-            panel/index.html panel/main.js status/index.html status/main.js "dist/$name/"
+            panel/index.html panel/main.js status/index.html status/main.js service/main.js plugin/index.js "dist/$name/"
           bunx openchamber-guest-check "dist/$name"
           (cd "dist/$name" && zip -qr "../$name.zip" .)
           echo "ZIP=dist/$name.zip" >> "$GITHUB_ENV"

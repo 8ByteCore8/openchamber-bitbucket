@@ -19,6 +19,6 @@ jobs:
       - run: bun run build
       - name: Committed bundles match the sources
         run: |
-          git diff --exit-code -- panel/main.js status/main.js \
-            || { echo "::error::Run 'bun run build' and commit panel/main.js and status/main.js."; exit 1; }
+          git diff --exit-code -- panel/main.js status/main.js service/main.js plugin/index.js \
+            || { echo "::error::Run 'bun run build' and commit panel/main.js, status/main.js, service/main.js and plugin/index.js."; exit 1; }
       - run: bun run check
